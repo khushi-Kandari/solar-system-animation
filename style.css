@@ -1,0 +1,486 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   BODY
+*/
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+/* 
+   SOLAR SYSTEM
+ */
+   .solar-system{
+    position: relative;
+    width: min(90vw, 900px);
+    height: min(90vw, 900px);
+}
+
+
+
+/* 
+   STARS
+ */
+
+.stars{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* Small Stars */
+
+.stars::before{
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        30px 50px white,
+        100px 120px white,
+        180px 40px white,
+        250px 200px white,
+        320px 90px white,
+        400px 250px white,
+        480px 60px white,
+        550px 180px white,
+        620px 40px white,
+        700px 140px white,
+        760px 280px white,
+        850px 70px white,
+        930px 210px white,
+        1000px 120px white,
+        1080px 40px white,
+        1160px 300px white,
+        1240px 170px white,
+        1320px 60px white,
+        1400px 250px white,
+        1480px 100px white,
+        80px 400px white,
+        220px 500px white,
+        360px 420px white,
+        500px 550px white,
+        650px 450px white,
+        820px 520px white,
+        980px 400px white,
+        1120px 500px white,
+        1300px 450px white,
+        1450px 550px white;
+    animation: twinkle 3s infinite alternate;
+}
+
+/* Bigger Stars */
+
+.stars::after{
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        150px 80px white,
+        420px 300px white,
+        750px 150px white,
+        980px 350px white,
+        1250px 250px white,
+        1450px 450px white,
+        250px 600px white,
+        600px 650px white,
+        1100px 620px white,
+        1400px 700px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* 
+   TWINKLE ANIMATION
+ */
+
+@keyframes twinkle{
+    0%{
+        opacity: 0.3;
+        
+    }
+
+    50%{
+        opacity: 1;
+        
+    }
+
+    100%{
+        opacity: 0.4;
+        
+    }
+}
+
+/* 
+   SUN
+*/
+
+.sun{
+    position: absolute;
+    width: clamp(60px,8vw,100px);
+    height: clamp(60px,8vw,100px);
+    background: radial-gradient(circle, #ffffff 0%,
+        #fff9a6 20%,
+        #ffe600 45%,
+        #ffb300 75%,
+        #ff7b00 100%
+  );
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 20px #fff176,
+        0 0 40px #ffd54f,
+        0 0 70px #ffb300,
+        0 0 100px rgba(255,165,0,0.8),
+        0 0 140px rgba(255,140,0,0.5);
+
+    z-index: 10;
+}
+
+.sun span{
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: clamp(10px, 1vw, 14px);
+    font-family: Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.planet{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:50%;
+}
+
+.orbit{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+border-radius:50%;
+border: 1px solid rgba(255,255,255,0.2);
+}
+
+.planet span{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+}
+
+/* 
+   MERCURY ORBIT
+ */
+
+.mercury-orbit{
+    width: 190px;
+    height: 190px;
+    animation: orbit 4s linear infinite;
+}
+
+/* 
+   MERCURY
+ */
+
+.mercury{
+    width: 10px;
+    height: 10px;
+    background: gray;
+    top: -5px;
+    box-shadow: 0 0 8px gray;
+}
+
+.mercury span{
+    top: 15px;
+    font-size: 10px;
+}
+
+/* 
+   VENUS ORBIT
+ */
+
+.venus-orbit{
+    width: 270px;
+    height: 270px;
+    animation: orbit 7s linear infinite;
+}
+
+/* 
+   VENUS
+ */
+
+.venus{
+    width: 18px;
+    height: 18px;
+    background: #d8b46a;
+    top: -9px;
+    box-shadow: 0 0 10px #d8b46a;
+}
+
+.venus span{
+    top: 24px;
+    font-size: 12px;
+}
+
+/*
+   EARTH ORBIT
+*/
+
+.earth-orbit{
+    width: 350px;
+    height: 350px;
+    animation: orbit 10s linear infinite;
+}
+
+/*
+   EARTH
+*/
+
+.earth{
+    width: 23px ;
+    height: 23px;
+    background: radial-gradient(circle at 30% 30%,
+        #4caf50 15%,
+        #2196f3 45%,
+        #1565c0 100%);
+        top: -10px;
+        box-shadow: 0 0 10px #42a5f5;
+
+}
+
+.earth span{
+    top: 25px;
+    font-size: 12px;
+}  
+
+/*
+   Mars ORBIT
+*/
+
+.mars-orbit{
+    height: 425px;
+    width: 425px;
+    animation: orbit 15s linear infinite;
+}
+
+/*
+   MARS
+*/
+
+.mars{
+   height: 18px;
+   width: 18px;
+   background:rgb(207, 41, 41);
+   top: -8px;
+   box-shadow: 0 0 8px #c1440e;
+}
+
+.mars span{
+    top: 22px;
+    font-size: 12px;
+    
+}
+
+/* 
+   JUPITER ORBIT
+ */
+
+.jupiter-orbit{
+    width: 510px;
+    height: 510px;
+    animation: orbit 25s linear infinite;
+}
+
+/*
+   JUPITER
+*/
+
+.jupiter{  
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #f5d7a1,
+        #d2a679,
+        #a66a3f
+    );
+    top: -20px;
+    box-shadow: 0 0 12px #c28b5c;
+}
+
+.jupiter span{
+    top: 45px;
+    font-size: 12px;
+
+}
+
+/* 
+   SATURN ORBIT
+ */
+
+.saturn-orbit{
+    width: 595px;
+    height: 595px;
+    animation: orbit 35s linear infinite;
+}
+
+/*
+   SATURN
+*/
+
+.saturn{
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at 30% 30%,
+        #f7d58a,
+        #d6b56b,
+        #a98340);
+    top: -18px;
+    box-shadow: 0 0 10px #d6b56b;
+}
+
+.ring{
+    position: absolute;
+    width: 60px;
+    height: 16px;
+    border: 3px solid #d8c08d;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+.saturn span{
+    top: 42px;
+    color: white;
+    font-size: 12px;
+}
+
+/* 
+   URANUS ORBIT
+ */
+
+.uranus-orbit{
+    width: 680px;
+    height: 680px;
+    animation: orbit 45s linear infinite;
+}
+
+/* 
+   URANUS
+ */
+
+.uranus{
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #d9ffff,
+        #8ee5ee,
+        #5bc0de
+    );
+    top: -14px;
+    box-shadow: 0 0 12px #7fffd4;
+}
+
+.uranus span{
+    top: 35px;
+    font-size: 12px;
+}
+
+/* 
+   NEPTUNE ORBIT
+ */
+
+.neptune-orbit{
+    width: 785px;
+    height: 785px;
+    animation: orbit 60s linear infinite;
+}
+
+/* 
+   NEPTUNE
+ */
+
+.neptune{
+    width: 27px;
+    height: 27px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #7ec8ff,
+        #2f7fff,
+        #0b3d91
+    );
+    top: -14px;
+    box-shadow: 0 0 12px #4da6ff;
+}
+
+.neptune span{
+    top: 35px;
+    font-size: 12px;
+    
+}
+
+/* 
+   ANIMATIONS
+ */
+
+@keyframes orbit{
+
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@media (max-width:768px){
+    .solar-system{
+        transform: scale(0.7);
+        transform-origin: center;
+
+    }
+}
+
+@media (max-width:480px){
+    .solar-system{
+        transform: scale(0.5);
+        transform-origin: center;
+
+    }
+}
+
+.stars{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
